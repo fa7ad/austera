@@ -1,0 +1,50 @@
+name: Austera
+options:
+  bundleIdPrefix: com.fa7ad
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ENABLE_APP_SANDBOX: NO
+  configs:
+    # Debug stays without the hardened runtime so the hosted test bundle can be loaded.
+    Release:
+      ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  Austera:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/Austera
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fa7ad.Austera
+        PRODUCT_NAME: Austera
+        INFOPLIST_FILE: Support/Info.plist
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    dependencies:
+      - sdk: IOBluetooth.framework
+      - sdk: CoreAudio.framework
+    scheme:
+      testTargets:
+        - AusteraTests
+
+  AusteraTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/AusteraTests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Austera

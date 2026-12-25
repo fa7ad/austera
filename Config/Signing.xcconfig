@@ -1,0 +1,13 @@
+// Signing configuration.
+//
+// Defaults here are what CI uses: ad-hoc signing, which needs no development team
+// and no keychain, so the project builds anywhere.
+//
+// To sign with your own Apple Development identity, copy Local.xcconfig.example to
+// Local.xcconfig and fill in your team ID. That file is gitignored. A stable signature
+// also means macOS keeps the Bluetooth permission across rebuilds.
+
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+
+#include? "Local.xcconfig"

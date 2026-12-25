@@ -10,10 +10,18 @@ permissions:
 
 jobs:
   release:
-    runs-on: macos-latest
+    runs-on: macos-26
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install XcodeGen
+        run: HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
 
       - name: Resolve version
         id: version
@@ -22,14 +30,15 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      # Ad-hoc signed; replace it with a notarized build via Scripts/package.sh --sign-notarize.
       - name: Package app
-        run: ./Scripts/package-release.sh "${{ steps.version.outputs.version }}"
+        run: ./Scripts/package.sh "${{ steps.version.outputs.version }}"
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" \
-            "dist/Borea-${{ steps.version.outputs.version }}-macOS.zip" \
-            --title "Borea ${{ steps.version.outputs.version }}" \
+            "dist/Austera-${{ steps.version.outputs.version }}-macOS.zip" \
+            --title "Austera ${{ steps.version.outputs.version }}" \
             --generate-notes

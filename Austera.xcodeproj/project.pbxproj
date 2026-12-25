@@ -1,0 +1,481 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		12EC2D284280EE252F311F35 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE967DDBAEFE8593DB23422 /* main.swift */; };
+		1C5A173B3C956E48DF9B025B /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C1A0448546D8ABE4DFA66B /* Log.swift */; };
+		2A67F3E86708B9C1A7DC5DA6 /* SonyProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DFE9E8D213D78CAB8EA4156 /* SonyProtocolTests.swift */; };
+		59553F4BF23F0BEB6EE717C4 /* VolumeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 317FE47A65D3738F44C703E8 /* VolumeController.swift */; };
+		65DC827D69B02F4D59EDCFCA /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A3C09A07A80FDDEA130A622 /* AppDelegate.swift */; };
+		6BB7D7B8EA280E20D5CD3178 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 735C6BBE20C1C40BEF5F0ACB /* CoreAudio.framework */; };
+		73E0623FB1666383D07FA012 /* ModePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A443C8B7BE6B7F94CB5BAA1C /* ModePickerView.swift */; };
+		8297AFFEED18EE89889DA83E /* SonyProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42D70790A411675550D7120A /* SonyProtocol.swift */; };
+		9F1FA6DDC81A76B26DC2C823 /* IOBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DB1E27C21D8E0C10BE2A9754 /* IOBluetooth.framework */; };
+		C07FC97DE8C05EE760786DEA /* HeadsetSettingsMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86FCABD86A74DC5E2411E9C5 /* HeadsetSettingsMenu.swift */; };
+		D8D237B1B912B560E493076B /* MenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F161DFF07E2924E5A2C9A8 /* MenuController.swift */; };
+		DF1C830BECAC9041AFA4BD0F /* SonyBluetoothClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0967CAF0A8C4CDBDF2AC10 /* SonyBluetoothClient.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		56607E4C3188784D3A0AE990 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7A463342F7D6A9A9EA8E50ED /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4B7435B891B98EB8A5D9994E;
+			remoteInfo = Austera;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0A3C09A07A80FDDEA130A622 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		1F0967CAF0A8C4CDBDF2AC10 /* SonyBluetoothClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonyBluetoothClient.swift; sourceTree = "<group>"; };
+		2DFE9E8D213D78CAB8EA4156 /* SonyProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonyProtocolTests.swift; sourceTree = "<group>"; };
+		317FE47A65D3738F44C703E8 /* VolumeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeController.swift; sourceTree = "<group>"; };
+		36A2CF3CC94F8502EAB7C514 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		422D03567F7D814264666A6D /* Austera.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Austera.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		42D70790A411675550D7120A /* SonyProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonyProtocol.swift; sourceTree = "<group>"; };
+		67F161DFF07E2924E5A2C9A8 /* MenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuController.swift; sourceTree = "<group>"; };
+		735C6BBE20C1C40BEF5F0ACB /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
+		86FCABD86A74DC5E2411E9C5 /* HeadsetSettingsMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadsetSettingsMenu.swift; sourceTree = "<group>"; };
+		9BE967DDBAEFE8593DB23422 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		A1C1A0448546D8ABE4DFA66B /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
+		A443C8B7BE6B7F94CB5BAA1C /* ModePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModePickerView.swift; sourceTree = "<group>"; };
+		D233A0FB44CA0FB953CB7F2A /* AusteraTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AusteraTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB1E27C21D8E0C10BE2A9754 /* IOBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOBluetooth.framework; path = System/Library/Frameworks/IOBluetooth.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B051DC45A573841245135935 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9F1FA6DDC81A76B26DC2C823 /* IOBluetooth.framework in Frameworks */,
+				6BB7D7B8EA280E20D5CD3178 /* CoreAudio.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1009FA9148CC63AB5567A807 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				422D03567F7D814264666A6D /* Austera.app */,
+				D233A0FB44CA0FB953CB7F2A /* AusteraTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2F4AE4C2627BABAEE4349ADC /* Austera */ = {
+			isa = PBXGroup;
+			children = (
+				0A3C09A07A80FDDEA130A622 /* AppDelegate.swift */,
+				86FCABD86A74DC5E2411E9C5 /* HeadsetSettingsMenu.swift */,
+				A1C1A0448546D8ABE4DFA66B /* Log.swift */,
+				9BE967DDBAEFE8593DB23422 /* main.swift */,
+				67F161DFF07E2924E5A2C9A8 /* MenuController.swift */,
+				A443C8B7BE6B7F94CB5BAA1C /* ModePickerView.swift */,
+				1F0967CAF0A8C4CDBDF2AC10 /* SonyBluetoothClient.swift */,
+				42D70790A411675550D7120A /* SonyProtocol.swift */,
+				317FE47A65D3738F44C703E8 /* VolumeController.swift */,
+			);
+			path = Austera;
+			sourceTree = "<group>";
+		};
+		334B4A078AED2D9C425A9982 /* AusteraTests */ = {
+			isa = PBXGroup;
+			children = (
+				2DFE9E8D213D78CAB8EA4156 /* SonyProtocolTests.swift */,
+			);
+			path = AusteraTests;
+			sourceTree = "<group>";
+		};
+		C57BC047465826A8C6DBFBE3 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				334B4A078AED2D9C425A9982 /* AusteraTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		D037254A98B4D1D0796F52FB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				735C6BBE20C1C40BEF5F0ACB /* CoreAudio.framework */,
+				DB1E27C21D8E0C10BE2A9754 /* IOBluetooth.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D5D39732E1C51EDCE8370527 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				2F4AE4C2627BABAEE4349ADC /* Austera */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		E7E05369FB3E65709CDFA402 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				36A2CF3CC94F8502EAB7C514 /* Signing.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		F10AE169C6DD8092BADBD875 = {
+			isa = PBXGroup;
+			children = (
+				E7E05369FB3E65709CDFA402 /* Config */,
+				D5D39732E1C51EDCE8370527 /* Sources */,
+				C57BC047465826A8C6DBFBE3 /* Tests */,
+				D037254A98B4D1D0796F52FB /* Frameworks */,
+				1009FA9148CC63AB5567A807 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4B7435B891B98EB8A5D9994E /* Austera */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B1923F5C1FA0314C75A1872 /* Build configuration list for PBXNativeTarget "Austera" */;
+			buildPhases = (
+				E0E63D1C113227CD2038D615 /* Sources */,
+				B051DC45A573841245135935 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Austera;
+			packageProductDependencies = (
+			);
+			productName = Austera;
+			productReference = 422D03567F7D814264666A6D /* Austera.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B75D5DF59F1C947A3513E6BB /* AusteraTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5AAA46ED75BC79A706DCDCB4 /* Build configuration list for PBXNativeTarget "AusteraTests" */;
+			buildPhases = (
+				473442A8E6A99A1485EBE547 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9A65973E2B17510AC6087B35 /* PBXTargetDependency */,
+			);
+			name = AusteraTests;
+			packageProductDependencies = (
+			);
+			productName = AusteraTests;
+			productReference = D233A0FB44CA0FB953CB7F2A /* AusteraTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7A463342F7D6A9A9EA8E50ED /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4B7435B891B98EB8A5D9994E = {
+						ProvisioningStyle = Manual;
+					};
+					B75D5DF59F1C947A3513E6BB = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = A8304E0CA49D7147B010E5E3 /* Build configuration list for PBXProject "Austera" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F10AE169C6DD8092BADBD875;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1009FA9148CC63AB5567A807 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4B7435B891B98EB8A5D9994E /* Austera */,
+				B75D5DF59F1C947A3513E6BB /* AusteraTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		473442A8E6A99A1485EBE547 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A67F3E86708B9C1A7DC5DA6 /* SonyProtocolTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E0E63D1C113227CD2038D615 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				65DC827D69B02F4D59EDCFCA /* AppDelegate.swift in Sources */,
+				C07FC97DE8C05EE760786DEA /* HeadsetSettingsMenu.swift in Sources */,
+				1C5A173B3C956E48DF9B025B /* Log.swift in Sources */,
+				D8D237B1B912B560E493076B /* MenuController.swift in Sources */,
+				73E0623FB1666383D07FA012 /* ModePickerView.swift in Sources */,
+				DF1C830BECAC9041AFA4BD0F /* SonyBluetoothClient.swift in Sources */,
+				8297AFFEED18EE89889DA83E /* SonyProtocol.swift in Sources */,
+				59553F4BF23F0BEB6EE717C4 /* VolumeController.swift in Sources */,
+				12EC2D284280EE252F311F35 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9A65973E2B17510AC6087B35 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4B7435B891B98EB8A5D9994E /* Austera */;
+			targetProxy = 56607E4C3188784D3A0AE990 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		14BB5780E4B4F452AA937D36 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 36A2CF3CC94F8502EAB7C514 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		30F37375F67B0FE4113F8C45 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Support/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fa7ad.Austera;
+				PRODUCT_NAME = Austera;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		424586DD7D3374E93B31BAE8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.fa7ad.AusteraTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Austera.app/Contents/MacOS/Austera";
+			};
+			name = Debug;
+		};
+		7F7ECA095F35399043F960C4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.fa7ad.AusteraTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Austera.app/Contents/MacOS/Austera";
+			};
+			name = Release;
+		};
+		9FA4A11DB7A33BA53F532D7C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Support/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fa7ad.Austera;
+				PRODUCT_NAME = Austera;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		CC3DCC95CE69C4C8E26D1083 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 36A2CF3CC94F8502EAB7C514 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5AAA46ED75BC79A706DCDCB4 /* Build configuration list for PBXNativeTarget "AusteraTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				424586DD7D3374E93B31BAE8 /* Debug */,
+				7F7ECA095F35399043F960C4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7B1923F5C1FA0314C75A1872 /* Build configuration list for PBXNativeTarget "Austera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				30F37375F67B0FE4113F8C45 /* Debug */,
+				9FA4A11DB7A33BA53F532D7C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A8304E0CA49D7147B010E5E3 /* Build configuration list for PBXProject "Austera" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14BB5780E4B4F452AA937D36 /* Debug */,
+				CC3DCC95CE69C4C8E26D1083 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7A463342F7D6A9A9EA8E50ED /* Project object */;
+}

@@ -1,10 +1,7 @@
-# SwiftPM
-.build/
-.swiftpm/
-Package.resolved
-
 # Xcode / macOS
+build/
 DerivedData/
+Config/Local.xcconfig
 *.xcuserstate
 xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
