@@ -154,11 +154,16 @@ final class SonyBluetoothClient: NSObject {
         send(SonyProtocol.setEqualizerPreset(preset))
     }
 
-    func setEqualizerBand(_ index: Int, to value: Int) {
+    /// `finished` is true when the slider is released: then the EQ is read back, as Sony's app does,
+    /// since the headset decides which preset (Manual / Custom) the bands end up in.
+    func setEqualizerBand(_ index: Int, to value: Int, finished: Bool) {
         guard var equalizer = settings.equalizer, equalizer.bands.indices.contains(index) else { return }
         equalizer.bands[index] = value
         settings.equalizer = equalizer
-        send(SonyProtocol.setEqualizerBands(equalizer.bands))
+        let requests = [SonyProtocol.setEqualizerBands(equalizer.bands)] + (finished ? [SonyProtocol.getEqualizer] : [])
+        queue.async { [weak self] in
+            self?.enqueue(requests)
+        }
     }
 
     func toggleOptimizer() {
@@ -332,12 +337,11 @@ final class SonyBluetoothClient: NSObject {
             Log.debug("Ignoring request while not connected")
             return
         }
+        // A newer request replaces a queued one with the same key and goes to the back, so the
+        // order of the latest intents is kept (e.g. the EQ read-back stays after the last write).
         for request in requests {
-            if let index = outbox.firstIndex(where: { $0.key == request.key }) {
-                outbox[index] = request
-            } else {
-                outbox.append(request)
-            }
+            outbox.removeAll { $0.key == request.key }
+            outbox.append(request)
         }
         sendNextRequest()
     }

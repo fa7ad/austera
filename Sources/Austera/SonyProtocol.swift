@@ -82,7 +82,7 @@ struct HeadsetSettings: Equatable {
     var speakToChatConfig: SpeakToChatConfig?
     var equalizer: Equalizer?
     var dsee: Bool?
-    var touchSensor: Bool?
+    var touchPanel: Bool?
     var pauseWhenTakenOff: Bool?
     var powerOffWhenTakenOff: Bool?
     var voiceNotifications: Bool?
@@ -91,12 +91,12 @@ struct HeadsetSettings: Equatable {
 
 /// On/off settings, in menu order.
 enum HeadsetToggle: CaseIterable {
-    case dsee, touchSensor, pauseWhenTakenOff, powerOffWhenTakenOff, voiceNotifications
+    case dsee, touchPanel, pauseWhenTakenOff, powerOffWhenTakenOff, voiceNotifications
 
     var title: String {
         switch self {
         case .dsee: return "DSEE Extreme"
-        case .touchSensor: return "Touch Sensor Controls"
+        case .touchPanel: return "Touch Sensor Controls"
         case .pauseWhenTakenOff: return "Pause When Taken Off"
         case .powerOffWhenTakenOff: return "Power Off When Taken Off"
         case .voiceNotifications: return "Voice Guidance"
@@ -106,7 +106,7 @@ enum HeadsetToggle: CaseIterable {
     var keyPath: WritableKeyPath<HeadsetSettings, Bool?> {
         switch self {
         case .dsee: return \.dsee
-        case .touchSensor: return \.touchSensor
+        case .touchPanel: return \.touchPanel
         case .pauseWhenTakenOff: return \.pauseWhenTakenOff
         case .powerOffWhenTakenOff: return \.powerOffWhenTakenOff
         case .voiceNotifications: return \.voiceNotifications
@@ -116,7 +116,7 @@ enum HeadsetToggle: CaseIterable {
     func request(_ enabled: Bool) -> SonyRequest {
         switch self {
         case .dsee: return SonyProtocol.setDSEE(enabled)
-        case .touchSensor: return SonyProtocol.setTouchSensor(enabled)
+        case .touchPanel: return SonyProtocol.setTouchPanel(enabled)
         case .pauseWhenTakenOff: return SonyProtocol.setPauseWhenTakenOff(enabled)
         case .powerOffWhenTakenOff: return SonyProtocol.setPowerOffWhenTakenOff(enabled)
         case .voiceNotifications: return SonyProtocol.setVoiceNotifications(enabled)
@@ -157,15 +157,16 @@ enum SonyProtocol {
         SonyRequest(dataType: command1, payload: [0x66, 0x02]),  // sound mode
         SonyRequest(dataType: command1, payload: [0xf6, 0x05]),  // speak-to-chat on/off
         SonyRequest(dataType: command1, payload: [0xfa, 0x05]),  // speak-to-chat config
-        SonyRequest(dataType: command1, payload: [0x56, 0x01]),  // equalizer
+        getEqualizer,
         SonyRequest(dataType: command1, payload: [0xe6, 0x02]),  // DSEE Extreme
-        SonyRequest(dataType: command1, payload: [0xd6, 0xd2]),  // touch sensor
+        SonyRequest(dataType: command1, payload: [0xd6, 0xd1]),  // touch panel
         SonyRequest(dataType: command1, payload: [0xf6, 0x03]),  // pause when taken off
         SonyRequest(dataType: command1, payload: [0xf6, 0x04]),  // automatic power off
         SonyRequest(dataType: command2, payload: [0x46, 0x01, 0x01])  // voice notifications
     ]
 
     static let getBattery = SonyRequest(dataType: command1, payload: [0x10, 0x00])
+    static let getEqualizer = SonyRequest(dataType: command1, payload: [0x56, 0x01])
 
     static func setMode(_ mode: SonyMode, ambientLevel: Int, focusOnVoice: Bool) -> SonyRequest {
         let noiseMode: UInt8
@@ -200,6 +201,8 @@ enum SonyProtocol {
         SonyRequest(dataType: command1, payload: [0x58, 0x01, preset, 0x00])
     }
 
+    /// Preset byte ff: the headset writes the bands into the selected preset (verified: on Custom 1
+    /// it stays A1 with the new values; Sony's app sends the same while on Manual).
     static func setEqualizerBands(_ bands: [Int]) -> SonyRequest {
         SonyRequest(dataType: command1, payload: [0x58, 0x01, 0xff, 0x06] + bands.map { UInt8(max(-10, min(10, $0)) + 10) })
     }
@@ -208,8 +211,10 @@ enum SonyProtocol {
         SonyRequest(dataType: command1, payload: [0xe8, 0x02, 0x00, byte(enabled)])
     }
 
-    static func setTouchSensor(_ enabled: Bool) -> SonyRequest {
-        SonyRequest(dataType: command1, payload: [0xd8, 0xd2, 0x01, byte(enabled)])
+    /// Sub-ID d1 is TOUCH_PANEL_SETTING on the WH-1000XM4 (fw 3.0.1). Gadgetbridge uses d2 for the
+    /// touch sensor, but there d2 is MULTIPOINT_SETTING (per the headset's d0/d1 capability reply).
+    static func setTouchPanel(_ enabled: Bool) -> SonyRequest {
+        SonyRequest(dataType: command1, payload: [0xd8, 0xd1, 0x01, byte(enabled)])
     }
 
     static func setPauseWhenTakenOff(_ enabled: Bool) -> SonyRequest {
@@ -256,15 +261,17 @@ enum SonyProtocol {
             settings.equalizer = Equalizer(preset: p[2], bands: p[4..<10].map { Int($0) - 10 })
         case _ where reply(to: 0xe6) && p.count == 4 && p[1] == 0x02:
             settings.dsee = bool(3) ?? settings.dsee
-        case _ where reply(to: 0xd6) && p.count == 4 && p[1] == 0xd2:
-            settings.touchSensor = bool(3) ?? settings.touchSensor
+        case _ where reply(to: 0xd6) && p.count == 4 && p[1] == 0xd1 && p[2] == 0x01:
+            settings.touchPanel = bool(3) ?? settings.touchPanel
         case _ where reply(to: 0xf6) && p.count >= 4:
             switch p[1] {
             case 0x03:
                 settings.pauseWhenTakenOff = bool(3) ?? settings.pauseWhenTakenOff
             case 0x04 where p.count == 5 && p[4] == 0x00 && (p[3] == 0x10 || p[3] == 0x11):
                 settings.powerOffWhenTakenOff = p[3] == 0x10
-            case 0x05 where p[2] == 0x01:
+            // Byte 2: the query reply has 00, notifications after a change 01; a following
+            // "f9 05 02 xx" notification is a different status and must not overwrite the setting.
+            case 0x05 where p[2] <= 0x01:
                 settings.speakToChat = bool(3) ?? settings.speakToChat
             default:
                 break

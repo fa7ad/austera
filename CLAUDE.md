@@ -26,6 +26,8 @@ Anything beyond encode/decode needs real hardware: a WH-1000XM4 paired in System
 
 Command layouts come from Gadgetbridge's `SonyProtocolImplV1.java` (WH-1000XM4 uses protocol v1; its capability list is in `SonyWH1000XM4Coordinator.java`), and expected bytes from `SonyProtocolImplV1Test.java`. When adding a feature, port the request/reply layout from there and add its fixture to `Tests/AusteraTests`.
 
+Gadgetbridge is not always right for this firmware (3.0.1): touch panel is sub-ID `d1` (Gadgetbridge's `d2` is multipoint), and the speak-to-chat query reply has `00` in byte 2. Verify against the headset: run with `AUSTERA_DEBUG=1` to log every frame, or capture Sony's Android app with the phone's Bluetooth HCI snoop log (`adb bugreport`, then `FS/data/misc/bluetooth/logs/btsnoop_hci.log`; the control channel is RFCOMM 9). The `d0 <id>`/`d1 <id>` capability reply names each `d6`/`d8` sub-ID (e.g. `TOUCH_PANEL_SETTING`). Never send command `22` on this protocol: it powers the headset off.
+
 ## Architecture
 
 `main.swift` starts `NSApplication` with `.accessory` policy (no Dock icon). `AppDelegate` owns one `SonyBluetoothClient` and one `MenuController`.

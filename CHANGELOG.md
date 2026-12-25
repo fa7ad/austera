@@ -8,7 +8,7 @@
 - Wind Noise Reduction mode
 - Speak-to-Chat: on/off, sensitivity, timeout, Focus on Voice
 - Equalizer presets, Clear Bass and five custom bands
-- DSEE Extreme, touch sensor, pause when taken off, power off when taken off, voice guidance toggles
+- DSEE Extreme, touch sensor controls, pause when taken off, power off when taken off, voice guidance toggles
 - Noise Cancelling Optimizer
 - Battery level and charging state read from the headset instead of macOS power reports
 - Fixed: commands dropped when sent quickly (e.g. dragging a slider); commands now wait for the headset's ACK and are retried

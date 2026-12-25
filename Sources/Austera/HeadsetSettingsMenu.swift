@@ -50,7 +50,9 @@ final class HeadsetSettingsMenu {
         presetItems = Equalizer.presets.map { preset in
             (preset.code, ActionItem(preset.title) { [weak self] in self?.client?.setEqualizerPreset(preset.code) })
         }
-        bandsView.onChange = { [weak self] index, value in self?.client?.setEqualizerBand(index, to: value) }
+        bandsView.onChange = { [weak self] index, value, finished in
+            self?.client?.setEqualizerBand(index, to: value, finished: finished)
+        }
         let bandsItem = NSMenuItem()
         bandsItem.view = bandsView
         equalizerItem.submenu = makeMenu(presetItems.map(\.1) + [.separator(), bandsItem])
@@ -153,9 +155,11 @@ private final class ActionItem: NSMenuItem {
 private final class EqualizerBandsView: NSView {
     private static let titles = ["Bass", "400", "1k", "2.5k", "6.3k", "16k"]
 
-    var onChange: ((Int, Int) -> Void)?
+    /// Band index, value, and whether the slider was released.
+    var onChange: ((Int, Int, Bool) -> Void)?
     private var sliders: [NSSlider] = []
     private var valueLabels: [NSTextField] = []
+    private var values = [Int](repeating: 0, count: titles.count)
 
     init() {
         super.init(frame: NSRect(x: 0, y: 0, width: 330, height: 150))
@@ -184,6 +188,7 @@ private final class EqualizerBandsView: NSView {
 
     func update(bands: [Int]) {
         for (index, value) in bands.prefix(sliders.count).enumerated() {
+            values[index] = value
             sliders[index].integerValue = value
             valueLabels[index].stringValue = value > 0 ? "+\(value)" : "\(value)"
         }
@@ -191,8 +196,13 @@ private final class EqualizerBandsView: NSView {
 
     @objc private func sliderChanged(_ sender: NSSlider) {
         let value = Int(sender.doubleValue.rounded())
+        // In a menu the release event isn't NSApp.currentEvent, so ask the hardware state.
+        let released = NSEvent.pressedMouseButtons & 1 == 0
+        // A drag fires on every mouse move; only report changed values, plus the release.
+        guard value != values[sender.tag] || released else { return }
+        values[sender.tag] = value
         valueLabels[sender.tag].stringValue = value > 0 ? "+\(value)" : "\(value)"
-        onChange?(sender.tag, value)
+        onChange?(sender.tag, value, released)
     }
 
     private func label(_ text: String, frame: NSRect) -> NSTextField {
