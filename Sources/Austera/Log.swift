@@ -1,7 +1,7 @@
 import Foundation
 
 enum Log {
-    private static let debugEnabled = ProcessInfo.processInfo.environment["BOREA_DEBUG"] == "1"
+    private static let debugEnabled = ProcessInfo.processInfo.environment["AUSTERA_DEBUG"] == "1"
 
     static func info(_ message: String) {
         write(message)
@@ -17,7 +17,7 @@ enum Log {
     }
 
     private static func write(_ message: String) {
-        let line = "[Borea] \(message)\n"
+        let line = "[Austera] \(message)\n"
         FileHandle.standardError.write(Data(line.utf8))
         fflush(stderr)
     }

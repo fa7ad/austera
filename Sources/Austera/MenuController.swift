@@ -7,6 +7,8 @@ final class MenuController: NSObject {
 
     private let statusHeaderView = StatusHeaderView()
     private let focusOnVoiceItem = NSMenuItem(title: "Focus on Voice", action: #selector(toggleFocusOnVoice), keyEquivalent: "v")
+    private let windNoiseItem = NSMenuItem(title: "Wind Noise Reduction", action: #selector(toggleWindNoiseReduction), keyEquivalent: "w")
+    private let headsetSettingsMenu = HeadsetSettingsMenu()
 
     private let modePickerView = ModePickerView()
     private let ambientTopSeparatorItem = NSMenuItem.separator()
@@ -35,7 +37,7 @@ final class MenuController: NSObject {
         client.onModeChange = { [weak self] _ in
             DispatchQueue.main.async { self?.refreshMenu() }
         }
-        client.onBatteryChange = { [weak self] _ in
+        client.onSettingsChange = { [weak self] _ in
             DispatchQueue.main.async { self?.refreshMenu() }
         }
 
@@ -44,7 +46,7 @@ final class MenuController: NSObject {
 
     private func configureStatusItem() {
         if let button = statusItem.button {
-            button.image = NSImage(systemSymbolName: "headphones", accessibilityDescription: "Borea")
+            button.image = NSImage(systemSymbolName: "headphones", accessibilityDescription: "Austera")
             button.image?.isTemplate = true
         }
         statusItem.menu = menu
@@ -55,7 +57,10 @@ final class MenuController: NSObject {
             self?.toggleConnection()
         }
         focusOnVoiceItem.target = self
+        windNoiseItem.target = self
         modePickerView.delegate = self
+        headsetSettingsMenu.client = client
+        menu.autoenablesItems = false  // honour isEnabled, e.g. before the headset reports a setting
 
         menu.addItem(makeStatusHeaderMenuItem())
         menu.addItem(NSMenuItem.separator())
@@ -63,10 +68,13 @@ final class MenuController: NSObject {
         menu.addItem(ambientTopSeparatorItem)
         menu.addItem(makeSliderMenuItem())
         menu.addItem(focusOnVoiceItem)
+        menu.addItem(windNoiseItem)
         menu.addItem(ambientBottomSeparatorItem)
         menu.addItem(makeVolumeMenuItem())
         menu.addItem(volumeSeparatorItem)
-        menu.addItem(NSMenuItem(title: "Quit Borea", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+        headsetSettingsMenu.items.forEach(menu.addItem)
+        menu.addItem(NSMenuItem.separator())
+        menu.addItem(NSMenuItem(title: "Quit Austera", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
     private func makeModePickerMenuItem() -> NSMenuItem {
@@ -130,10 +138,11 @@ final class MenuController: NSObject {
         let connected = client.connectionState == .connected
         let busy = client.connectionState == .connecting
 
-        statusHeaderView.update(isConnected: connected, isBusy: busy, batteryReport: client.batteryReport)
+        statusHeaderView.update(isConnected: connected, isBusy: busy, batteryReport: client.settings.battery)
         let volume = VolumeController.currentVolume()
-        volumeSlider.integerValue = volume
-        volumeValueLabel.stringValue = "\(volume)"
+        volumeSlider.isEnabled = volume != nil
+        volumeSlider.integerValue = volume ?? 0
+        volumeValueLabel.stringValue = volume.map { "\($0)" } ?? "–"
         modePickerView.isPickerEnabled = connected
         modePickerView.selectedMode = client.mode
         modePickerView.isSwitching = client.isSwitchingMode
@@ -141,7 +150,11 @@ final class MenuController: NSObject {
         ambientTopSeparatorItem.isHidden = false
         ambientLevelItem.isHidden = !ambientVisible
         focusOnVoiceItem.isHidden = !ambientVisible
-        ambientBottomSeparatorItem.isHidden = !ambientVisible
+        let noiseVisible = client.mode?.isNoiseCancelling ?? false
+        windNoiseItem.isHidden = !noiseVisible
+        windNoiseItem.isEnabled = connected && noiseVisible
+        windNoiseItem.state = client.mode == .windNoiseReduction ? .on : .off
+        ambientBottomSeparatorItem.isHidden = !(ambientVisible || noiseVisible)
         volumeSeparatorItem.isHidden = false
         ambientSlider.isEnabled = connected
         focusOnVoiceItem.isEnabled = connected && ambientVisible
@@ -149,6 +162,11 @@ final class MenuController: NSObject {
 
         ambientSlider.integerValue = client.ambientLevel
         levelValueLabel.stringValue = "\(client.ambientLevel)"
+        headsetSettingsMenu.refresh(settings: client.settings, connected: connected)
+    }
+
+    @objc private func toggleWindNoiseReduction() {
+        client.setWindNoiseReduction(client.mode != .windNoiseReduction)
     }
 
     @objc private func toggleConnection() {
@@ -180,7 +198,7 @@ final class MenuController: NSObject {
 private final class StatusHeaderView: NSView {
     var onToggle: (() -> Void)?
 
-    private let titleLabel = NSTextField(labelWithString: "Borea")
+    private let titleLabel = NSTextField(labelWithString: "Austera")
     private let detailLabel = NSTextField(labelWithString: "Disconnected")
     private let batteryIconView = NSImageView(frame: NSRect(x: 88, y: 25, width: 22, height: 17))
     private let batteryLabel = NSTextField(labelWithString: "")
@@ -229,7 +247,7 @@ private final class StatusHeaderView: NSView {
     }
 
     func update(isConnected: Bool, isBusy: Bool, batteryReport: BatteryReport?) {
-        titleLabel.stringValue = isConnected ? "WH-1000XM4" : "Borea"
+        titleLabel.stringValue = isConnected ? "WH-1000XM4" : "Austera"
         if isBusy {
             detailLabel.stringValue = "Connecting..."
             detailLabel.frame.size.width = 220
@@ -279,7 +297,7 @@ private final class StatusHeaderView: NSView {
 extension MenuController: ModePickerViewDelegate {
     func modePickerView(_ view: ModePickerView, didSelect mode: SonyMode) {
         switch mode {
-        case .noiseCancelling:
+        case .noiseCancelling, .windNoiseReduction:
             client.setMode(.noiseCancelling)
         case .ambient:
             client.setMode(.ambient(level: ambientSlider.integerValue, focusOnVoice: client.focusOnVoice))

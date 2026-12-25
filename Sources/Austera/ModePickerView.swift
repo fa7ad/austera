@@ -160,7 +160,7 @@ final class ModePickerView: NSView {
 
     private func isSelected(_ mode: SonyMode) -> Bool {
         switch (selectedMode, mode) {
-        case (.noiseCancelling, .noiseCancelling):
+        case (.noiseCancelling, .noiseCancelling), (.windNoiseReduction, .noiseCancelling):
             return true
         case (.ambient, .ambient):
             return true
