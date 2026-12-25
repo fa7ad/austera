@@ -1,5 +1,5 @@
 # Austera
-🌬️ macOS menu bar app for Sony WH-1000XM4 headsets: noise cancelling, Speak-to-Chat, equalizer and more. Fork of Borea.
+🌬️ macOS menu bar app for Sony WH-1000XM4 headsets: noise cancelling, Speak-to-Chat, equalizer and more. Forked from [Borea](https://github.com/SapphoSys/borea).
 
 ## Build
 Needs Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
