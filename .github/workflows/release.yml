@@ -39,6 +39,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" \
-            "dist/Austera-${{ steps.version.outputs.version }}-macOS.zip" \
+            "dist/Austera-${{ steps.version.outputs.version }}-macOS.dmg" \
             --title "Austera ${{ steps.version.outputs.version }}" \
             --generate-notes

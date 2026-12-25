@@ -4,6 +4,7 @@
 
 - Renamed from Borea to Austera (fork); bundle ID is now `com.fa7ad.Austera` and the debug flag is `AUSTERA_DEBUG=1`
 - Built with xcodebuild from an XcodeGen `project.yml` instead of SwiftPM; Developer ID signing and notarization via `Scripts/package.sh --sign-notarize`
+- Releases are a DMG (drag to Applications) instead of a zip
 - Relicensed under AGPL-3.0: protocol support ported from Gadgetbridge
 - Wind Noise Reduction mode
 - Speak-to-Chat: on/off, sensitivity, timeout, Focus on Voice

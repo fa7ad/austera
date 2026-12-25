@@ -6,7 +6,8 @@ usage() {
   cat <<EOF
 Usage: Scripts/package.sh [VERSION] [--sign-notarize]
 
-Builds Release and zips it to dist/Austera-VERSION-macOS.zip.
+Builds Release and packages it as dist/Austera-VERSION-macOS.dmg (the app plus an
+Applications shortcut to drag it onto).
 VERSION defaults to \`git describe --tags --always --dirty\`.
 
   --sign-notarize  Sign with your Developer ID Application identity, notarize and staple,
@@ -29,8 +30,10 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$VERSION" ] || VERSION="$(git describe --tags --always --dirty 2>/dev/null || echo dev)"
-ZIP="dist/Austera-$VERSION-macOS.zip"
+DMG="dist/Austera-$VERSION-macOS.dmg"
 APP="build/Build/Products/Release/Austera.app"
+STAGING="$(mktemp -d)"
+trap 'rm -rf "$STAGING"' EXIT
 
 if [ "$NOTARIZE" -eq 1 ]; then
   security find-identity -v -p codesigning | grep -q "$DEVELOPER_ID" \
@@ -45,17 +48,18 @@ else
 fi
 
 rm -rf dist && mkdir -p dist
-ditto -c -k --keepParent "$APP" "$ZIP"
+ditto "$APP" "$STAGING/Austera.app"
+ln -s /Applications "$STAGING/Applications"
+hdiutil create -quiet -volname Austera -srcfolder "$STAGING" -ov -format UDZO "$DMG"
 
 if [ "$NOTARIZE" -eq 1 ]; then
-  echo "Submitting $ZIP for notarization (usually a few minutes)"
-  xcrun notarytool submit "$ZIP" --keychain-profile "$NOTARY_PROFILE" --wait | tee /dev/stderr \
+  codesign --sign "$DEVELOPER_ID" --timestamp "$DMG"
+  echo "Submitting $DMG for notarization (usually a few minutes)"
+  xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait | tee /dev/stderr \
     | grep -q "status: Accepted" || { echo "error: notarization failed; xcrun notarytool log <id> --keychain-profile $NOTARY_PROFILE" >&2; exit 1; }
-  # A zip can't be stapled: staple the app and zip it again.
-  xcrun stapler staple "$APP"
-  rm "$ZIP" && ditto -c -k --keepParent "$APP" "$ZIP"
-  spctl --assess --type execute --verbose "$APP"
-  echo "To replace CI's ad-hoc build on the release: gh release upload v$VERSION $ZIP --clobber"
+  xcrun stapler staple "$DMG"
+  spctl --assess --type open --context context:primary-signature --verbose "$DMG"
+  echo "To replace CI's ad-hoc build on the release: gh release upload v$VERSION $DMG --clobber"
 fi
 
-echo "Packaged $ZIP"
+echo "Packaged $DMG"

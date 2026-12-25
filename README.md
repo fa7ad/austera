@@ -22,13 +22,13 @@ cp Config/Local.xcconfig.example Config/Local.xcconfig   # then set DEVELOPMENT_
 
 ### Release
 ```sh
-./Scripts/package.sh 0.2.0                   # dist/Austera-0.2.0-macOS.zip
+./Scripts/package.sh 0.2.0                   # dist/Austera-0.2.0-macOS.dmg
 ./Scripts/package.sh 0.2.0 --sign-notarize   # Developer ID signed, notarized and stapled
 ```
 
 `--sign-notarize` needs a Developer ID Application certificate and a notarytool profile, created once:
 `xcrun notarytool store-credentials austera-notary --apple-id <apple id> --team-id <team id>`.
-Pushing a `v*` tag makes CI publish an ad-hoc signed build; replace it with the notarized zip using
+Pushing a `v*` tag makes CI publish an ad-hoc signed build; replace it with the notarized DMG using
 the `gh release upload` command `package.sh` prints.
 
 ## Debugging

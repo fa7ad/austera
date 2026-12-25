@@ -13,12 +13,12 @@ Scripts/build.sh --test                  # protocol encode/decode tests (no hard
 Scripts/build.sh --test -- '-only-testing:AusteraTests/decodesSettings()'   # one test
 Scripts/build.sh Release
 AUSTERA_DEBUG=1 build/Build/Products/Debug/Austera.app/Contents/MacOS/Austera   # verbose protocol logs to stderr
-Scripts/package.sh <version> [--sign-notarize]   # Release zip in dist/; optionally Developer ID + notarized
+Scripts/package.sh <version> [--sign-notarize]   # Release DMG in dist/; optionally Developer ID + notarized
 ```
 
 Signing: `Config/Signing.xcconfig` signs ad-hoc (what CI uses) and includes the gitignored `Config/Local.xcconfig`, which sets the owner's Apple Development team. `--sign-notarize` overrides with "Developer ID Application" and needs the `austera-notary` notarytool keychain profile (or `NOTARY_PROFILE`). Hardened runtime is on for Release only, because Debug hosts the test bundle. `main.swift` skips the app delegate when `XCTestConfigurationFilePath` is set, so tests don't connect to the headset.
 
-CI (`ci.yml`) installs XcodeGen and runs tests plus a Release build. Pushing a `v*` tag makes `release.yml` publish an ad-hoc signed zip; the notarized one is uploaded over it by hand. Update `CHANGELOG.md` for user-visible changes.
+CI (`ci.yml`) installs XcodeGen and runs tests plus a Release build. Pushing a `v*` tag makes `release.yml` publish an ad-hoc signed DMG; the notarized one is uploaded over it by hand. Update `CHANGELOG.md` for user-visible changes.
 
 Anything beyond encode/decode needs real hardware: a WH-1000XM4 paired in System Settings. `Support/Info.plist` (`LSUIElement`, `NSBluetoothAlwaysUsageDescription`) only applies inside the bundle, so prefer running the built `.app` when debugging connection issues.
 
