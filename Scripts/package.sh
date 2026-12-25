@@ -56,7 +56,7 @@ if [ "$NOTARIZE" -eq 1 ]; then
   codesign --sign "$DEVELOPER_ID" --timestamp "$DMG"
   echo "Submitting $DMG for notarization (usually a few minutes)"
   xcrun notarytool submit "$DMG" --keychain-profile "$NOTARY_PROFILE" --wait | tee /dev/stderr \
-    | grep -q "status: Accepted" || { echo "error: notarization failed; xcrun notarytool log <id> --keychain-profile $NOTARY_PROFILE" >&2; exit 1; }
+    | grep "status: Accepted" >/dev/null || { echo "error: notarization failed; xcrun notarytool log <id> --keychain-profile $NOTARY_PROFILE" >&2; exit 1; }
   xcrun stapler staple "$DMG"
   spctl --assess --type open --context context:primary-signature --verbose "$DMG"
   echo "To replace CI's ad-hoc build on the release: gh release upload v$VERSION $DMG --clobber"

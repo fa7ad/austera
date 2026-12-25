@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Renamed from Borea to Austera (fork); bundle ID is now `com.fa7ad.Austera` and the debug flag is `AUSTERA_DEBUG=1`
 - Built with xcodebuild from an XcodeGen `project.yml` instead of SwiftPM; Developer ID signing and notarization via `Scripts/package.sh --sign-notarize`

@@ -29,8 +29,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.fa7ad.Austera
         PRODUCT_NAME: Austera
         INFOPLIST_FILE: Support/Info.plist
-        MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "0.2.0"
+        CURRENT_PROJECT_VERSION: "2"
     dependencies:
       - sdk: IOBluetooth.framework
       - sdk: CoreAudio.framework
